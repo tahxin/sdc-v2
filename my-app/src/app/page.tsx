@@ -1,188 +1,170 @@
 import Image from "next/image";
-import { CourseCard } from "@/components/CourseCard";
-import { SectionHeader } from "@/components/SectionHeader";
-import { NewsletterForm } from "@/components/NewsletterForm";
+import Link from "next/link";
+import {
+  galleryHighlights,
+  homeEventPreview,
+  homeFeatures,
+  homeStats,
+  partnerOrganizations,
+  site,
+} from "@/lib/site-data";
 
-export default function Home() {
-  const featuredCourses = [
-    {
-      image: "https://placehold.co/800x480/1f2937/ffffff?text=Design+Systems",
-      title: "Make Design Systems People Want to Use",
-      description:
-        "A 12-episode video course to help managers, directors, and practitioners understand design systems as a software product.",
-      buttonText: "Learn More",
-      buttonLink: "/courses/make-design-systems-people-want-to-use",
-    },
-    {
-      image: "https://placehold.co/800x480/1f2937/ffffff?text=Email+Course",
-      title: "Design System Email Course",
-      description:
-        "Level up your knowledge of design systems, one email at a time. Starts whenever you're ready.",
-      buttonText: "Learn More",
-      buttonLink: "/courses/email-course",
-    },
-    {
-      image: "https://placehold.co/800x480/1f2937/ffffff?text=Inclusive+Design",
-      title: "Including Everyone in Design Systems",
-      description:
-        "Let's face it: design systems often focus on engineers. Where does that leave designers, product managers, strategists, and everyone else?",
-      buttonText: "Learn More",
-      buttonLink: "/courses/including-everyone",
-    },
-    {
-      image: "https://placehold.co/800x480/1f2937/ffffff?text=Design+Tokens",
-      title: "Design Tokens that Win Friends and Influence People",
-      description:
-        "Design tokens are the building blocks of a design system — the keys to unlocking consistency, scalability, and maintainability.",
-      buttonText: "Learn More",
-      buttonLink: "/courses/design-tokens",
-    },
-    {
-      image: "https://placehold.co/800x480/1f2937/ffffff?text=Product+Ownership",
-      title: "Product Ownership for Design Systems",
-      description:
-        "Product ownership is the bridge between design and development. Learn what needs to be built, why, and how to prioritize it.",
-      buttonText: "Learn More",
-      buttonLink: "/courses/product-ownership",
-    },
-    {
-      image: "https://placehold.co/800x480/1f2937/ffffff?text=Team+of+One",
-      title: "Design System Team of One",
-      description:
-        "Design system work is often done by a single person. Learn how to make it successful when you're the only one.",
-      buttonText: "Learn More",
-      buttonLink: "/courses/team-of-one",
-    },
-  ];
-
+export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#0c0c0c] text-white">
-      <section className="relative min-h-[560px] flex items-center overflow-hidden border-b border-gray-800">
-        <div className="absolute inset-0">
+    <>
+      <section className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="flex min-h-[440px] items-center bg-[#e63b2e] px-8 py-16 sm:px-12 lg:min-h-[560px] lg:px-16">
+          <div className="max-w-[640px]">
+            <p className="mb-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/85">
+              {site.name}
+            </p>
+            <h1 className="text-[42px] font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-[56px] lg:text-[64px]">
+              Time to Move.
+            </h1>
+            <p className="mt-6 max-w-[560px] text-[17px] leading-[1.6] text-white/92 sm:text-[19px]">
+              Established on {site.established}, at Jatiya Kabi Kazi Nazrul Islam University. Our core focus is
+              transforming students into expert, adept human resources capable of contributing their excellence
+              anywhere in the world.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/membership" className="rounded-[3px] bg-white px-5 py-3 text-[14px] font-medium text-[#e63b2e] transition-opacity hover:opacity-90">
+                Apply for Membership
+              </Link>
+              <Link href="/events" className="rounded-[3px] border border-white/70 px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-white/10">
+                Browse Events
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="relative min-h-[320px] lg:min-h-[560px]">
           <Image
-            src="https://placehold.co/1600x900/991b1b/ffffff?text=Design+System+University"
-            alt="Design System University campus illustration"
+            src="/images/campus-dark.png"
+            alt="JKKNIU-SDC hero visual"
             fill
             priority
-            className="object-cover opacity-35"
-            sizes="100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0c0c0c] via-[#0c0c0c]/80 to-[#0c0c0c]/20" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 w-full">
-          <p className="text-red-500 font-semibold tracking-[0.2em] uppercase text-sm mb-5">
-            Opening June 5, 2023
-          </p>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight max-w-4xl leading-[1.05]">
-            Design System
-            <br />
-            University
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed">
-            Curriculum &amp; community to support how you design at scale.
-          </p>
         </div>
       </section>
 
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <SectionHeader title="Featured Courses" linkText="See all courses" link="/courses" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
-          {featuredCourses.map((course) => (
-            <CourseCard key={course.title} {...course} />
+      <section className="border-b border-white/10 px-6 py-10 lg:px-10">
+        <div className="mx-auto grid max-w-[1480px] grid-cols-2 gap-8 md:grid-cols-4">
+          {homeStats.map((stat) => (
+            <div key={stat.label}>
+              <p className="text-[34px] font-semibold tracking-[-0.03em] text-white sm:text-[40px]">{stat.value}</p>
+              <p className="mt-1 text-[13px] text-white/60">{stat.label}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-[#111111] border-y border-gray-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold mb-5 tracking-tight">Join the Community</h2>
-            <p className="text-lg text-gray-300 max-w-3xl mx-auto mb-6 leading-relaxed">
-              Participate in facilitated weekly prompts, monthly guest talks, and open working sessions
-              to level up your design system knowledge.
-            </p>
-            <a href="/community" className="text-red-500 hover:text-red-400 font-medium inline-flex items-center gap-2">
-              Learn more about the DSU community →
-            </a>
+      <section className="px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-[1480px]">
+          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e63b2e]">What We Do</p>
+              <h2 className="mt-3 text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">Everything you need to grow.</h2>
+            </div>
+            <Link href="/about" className="text-[13px] text-white underline decoration-1 underline-offset-4 hover:opacity-75">
+              About JKKNIU-SDC
+            </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
-              { name: "Raquel Breitenitz", role: "Senior Design System Engineer" },
-              { name: "Meredith Black", role: "Design System Consultant" },
-              { name: "John LePore", role: "Product Manager" },
-            ].map((member) => (
-              <div key={member.name} className="text-center">
-                <div className="w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden bg-gray-800 border border-gray-700">
-                  <Image
-                    src={`https://placehold.co/256x256/374151/ffffff?text=${encodeURIComponent(member.name.split(" ")[0])}`}
-                    alt={member.name}
-                    width={112}
-                    height={112}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-                <h3 className="text-lg font-semibold mb-1">{member.name}</h3>
-                <p className="text-gray-400 text-sm">{member.role}</p>
+          <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {homeFeatures.map((feature) => (
+              <div key={feature.title} className="border-t border-white/15 pt-5">
+                <h3 className="text-[20px] font-semibold tracking-tight text-white">{feature.title}</h3>
+                <p className="mt-3 text-[14px] leading-[1.65] text-white/60">{feature.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <NewsletterForm />
+      <section className="px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-[1480px]">
+          <div className="mb-12 flex items-baseline justify-between gap-6">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e63b2e]">Events</p>
+              <h2 className="mt-3 text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">Experiences that matter.</h2>
+            </div>
+            <Link href="/events" className="shrink-0 text-[13px] text-white underline decoration-1 underline-offset-4 hover:opacity-75">
+              All events
+            </Link>
+          </div>
+          <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+            {homeEventPreview.map((event) => (
+              <article key={event.title} className="border border-white/10 bg-[#111111] p-6">
+                <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.12em] text-white/55">
+                  <span>{event.status}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>{event.date}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>{event.category}</span>
+                </div>
+                <h3 className="mt-4 text-[24px] font-semibold tracking-tight text-white">{event.title}</h3>
+                <p className="mt-3 text-[14px] leading-[1.65] text-white/60">{event.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <footer className="bg-[#0a0a0a] border-t border-gray-800 py-16 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div>
-            <h3 className="text-xl font-bold mb-4">Design System University</h3>
-            <p className="text-gray-400 mb-5 text-sm leading-relaxed">
-              Curriculum &amp; community to support how you design at scale.
-            </p>
-            <a href="/about" className="text-red-500 hover:text-red-400 font-medium text-sm">
-              Become a member →
-            </a>
+      <section className="bg-white px-6 py-20 text-black lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-[1480px]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e63b2e]">Corporate Network</p>
+          <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 className="text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">Trusted by top organizations.</h2>
+              <p className="mt-4 max-w-[760px] text-[15px] leading-[1.7] text-black/65">
+                We have proudly collaborated with major organizations to pave the way for youth skill development, research, and innovation.
+              </p>
+            </div>
+            <Link href="/partners" className="text-[13px] font-medium text-[#e63b2e] underline underline-offset-4">
+              Partner with us
+            </Link>
           </div>
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-200 text-sm uppercase tracking-wider">Explore</h4>
-            <ul className="space-y-3 text-gray-400 text-sm">
-              <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="/community" className="hover:text-white transition-colors">Community</a></li>
-              <li><a href="/courses" className="hover:text-white transition-colors">Courses</a></li>
-              <li><a href="/templates" className="hover:text-white transition-colors">Templates</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-200 text-sm uppercase tracking-wider">Resources</h4>
-            <ul className="space-y-3 text-gray-400 text-sm">
-              <li><a href="/glossary" className="hover:text-white transition-colors">Glossary</a></li>
-              <li><a href="/about" className="hover:text-white transition-colors">About</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-200 text-sm uppercase tracking-wider">Subscribe</h4>
-            <form className="flex flex-col gap-3">
-              <label htmlFor="footer-email" className="sr-only">Email Address</label>
-              <input
-                id="footer-email"
-                type="email"
-                placeholder="Email Address"
-                className="w-full px-4 py-2.5 bg-[#1a1a1a] border border-gray-700 rounded text-white text-sm placeholder:text-gray-500 focus:outline-none focus:border-red-500"
-              />
-              <button
-                type="submit"
-                className="w-full px-4 py-2.5 bg-red-600 text-white font-medium rounded hover:bg-red-700 transition-colors text-sm"
-              >
-                Subscribe
-              </button>
-            </form>
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+            {partnerOrganizations.map((org) => (
+              <div key={org} className="flex min-h-[88px] items-center justify-center border border-black/10 px-4 text-center text-[13px] font-medium text-black/75">
+                {org}
+              </div>
+            ))}
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-14 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
-          <p>© 2023 Design System University. All rights reserved.</p>
+      </section>
+
+      <section className="px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-[1480px]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e63b2e]">Moments</p>
+          <h2 className="mt-3 text-[34px] font-semibold tracking-[-0.03em] sm:text-[42px]">Latest Highlights</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {galleryHighlights.map((item) => (
+              <div key={item.src} className="relative aspect-[4/5] overflow-hidden bg-[#141414]">
+                <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
-      </footer>
-    </main>
+      </section>
+
+      <section className="px-6 pb-32 pt-16 text-center lg:px-10 lg:pt-24">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e63b2e]">Join the Club</p>
+        <h2 className="mt-4 text-[46px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[60px] lg:text-[76px]">
+          Your next opportunity starts here.
+        </h2>
+        <p className="mx-auto mt-7 max-w-[880px] text-[19px] leading-[1.5] text-white/75 sm:text-[22px]">
+          Become part of a passionate community shaping the future of technology, leadership, and innovation at JKKNIU.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Link href="/membership" className="rounded-[3px] bg-[#e63b2e] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#c92f24]">
+            Apply Now
+          </Link>
+          <Link href="/about" className="rounded-[3px] border border-white/25 px-6 py-3 text-[14px] font-medium text-white hover:bg-white/5">
+            Learn more
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
